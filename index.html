@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>Hariom Pharmacy - Aapki Sehat, Hamari Zimmedari</title>
+  <style>
+    :root {
+      --green: #0a7148;
+      --green-dark: #075638;
+      --mint: #eaf5ee;
+      --cream: #fafbf8;
+      --orange: #ff7a45;
+      --ink: #17332a;
+      --muted: #6d7d76;
+      --line: #dde7df;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(31, 72, 55, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 90px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 13px;
+    }
+    .topbar-inner, .nav-inner, .container {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+    .topbar-inner {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar a { opacity: .9; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid rgba(10,113,72,.08);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 205px;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: block;
+      flex: none;
+      filter: drop-shadow(0 7px 10px rgba(10,113,72,.2));
+    }
+    .brand-name { line-height: 1.05; }
+    .brand-name strong { display: block; color: var(--green); font-size: 20px; }
+    .brand-name strong em { color: #d67b3d; font-style: normal; }
+    .brand-name span { color: var(--muted); font-size: 11px; letter-spacing: 1.5px; }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { font-weight: 650; font-size: 15px; position: relative; }
+    nav a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      border: 2px solid white;
+    }
+    .menu-btn { display: none; }
+
+    .hero {
+      min-height: 490px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.95) 0 6%, transparent 6.5%),
+        linear-gradient(120deg, #edf7ef 0%, #f7faf5 68%, #e6f2e9 100%);
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      min-height: 490px;
+      margin: auto;
+      padding: 54px 24px 44px;
+      display: grid;
+      grid-template-columns: 52% 48%;
+      align-items: center;
+    }
+    .hero-copy { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 3px;
+    }
+    h1 {
+      max-width: 620px;
+      margin: 16px 0 16px;
+      font-size: clamp(43px, 5vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p {
+      max-width: 510px;
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .search-box {
+      max-width: 540px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 7px 7px 20px;
+      background: white;
+      border: 1px solid #dfeae2;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(30,86,59,.10);
+    }
+    .search-box svg { width: 21px; color: #91a098; flex: none; }
+    .search-box input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+    }
+    .search-box input::placeholder { color: #9aa69f; }
+    .search-box button {
+      height: 48px;
+      border: 0;
+      border-radius: 9px;
+      padding: 0 24px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hero-visual {
+      height: 430px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .hero-circle {
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: #dceede;
+      position: absolute;
+    }
+    .medicine-bag {
+      width: 278px;
+      height: 318px;
+      z-index: 2;
+      position: relative;
+      border-radius: 44px 44px 28px 28px;
+      background: linear-gradient(145deg, #fff 10%, #edf5ef);
+      border: 9px solid white;
+      box-shadow: 0 26px 44px rgba(38,94,68,.20);
+      display: grid;
+      place-items: center;
+      transform: rotate(-2deg);
+    }
+    .medicine-bag:before {
+      content: "";
+      position: absolute;
+      width: 126px;
+      height: 54px;
+      top: -35px;
+      border: 12px solid #fff;
+      border-bottom: 0;
+      border-radius: 70px 70px 0 0;
+    }
+    .bag-monogram {
+      width: 130px;
+      height: 130px;
+      border-radius: 38px;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 62px;
+      font-style: italic;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -7px;
+      padding-right: 7px;
+      box-shadow: 0 10px 24px rgba(10,113,72,.22);
+    }
+    .float-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .float-card span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--green);
+    }
+    .float-card.top { top: 44px; right: 20px; }
+    .float-card.bottom { bottom: 38px; left: 10px; }
+
+    .trust-strip {
+      max-width: 1132px;
+      height: 112px;
+      margin: -18px auto 20px;
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      border-right: 1px solid var(--line);
+    }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--mint);
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 21px;
+    }
+    .trust-item strong { display: block; font-size: 15px; }
+    .trust-item small { color: var(--muted); }
+
+    section { padding: 62px 24px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .section-head h2 {
+      margin: 6px 0 0;
+      font-size: 34px;
+      letter-spacing: -1.2px;
+    }
+    .section-kicker { color: var(--green); font-weight: 800; font-size: 13px; text-transform: uppercase; }
+    .view-all { color: var(--green); font-weight: 800; border-bottom: 2px solid #bad6c4; }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    .category-card {
+      min-height: 172px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .category-card:hover { transform: translateY(-6px); border-color: #b7d2c2; box-shadow: var(--shadow); }
+    .category-art {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--mint);
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 38px;
+    }
+
+    .products-section { background: #f2f6f2; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      transition: .25s ease;
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product-image {
+      height: 190px;
+      border-radius: 12px;
+      background: #f7faf7;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-image .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+      background: #fff0eb;
+      color: #d95d32;
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .product-card h3 { margin: 14px 0 5px; font-size: 17px; }
+    .product-card .size { color: var(--muted); font-size: 13px; }
+    .product-empty,
+    .product-order-note {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .product-empty { text-align: center; }
+    .cart-help { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .product-bottom {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price strong { color: var(--green); font-size: 20px; }
+    .price del { color: #9ca7a1; font-size: 12px; margin-left: 5px; }
+    .add-btn {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .add-btn:hover { background: var(--orange); transform: scale(1.06); }
+
+    .reviews-section { background: #fff; }
+    .review-summary { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .review-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: start;
+      gap: 24px;
+    }
+    .review-form {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f7faf7;
+    }
+    .review-form h3 { margin: 0 0 8px; }
+    .review-form label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 700; }
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 12px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    .review-form textarea { min-height: 110px; resize: vertical; }
+    .review-form .primary-btn { width: 100%; margin-top: 16px; }
+    .review-form-note,
+    .review-status { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .review-form-note { margin: 0; }
+    .review-status { min-height: 18px; margin: 10px 0 0; }
+    .review-list { display: grid; gap: 14px; min-width: 0; }
+    .review-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+    .review-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .review-card-name { color: var(--ink); }
+    .review-rating { color: #d88725; letter-spacing: 1px; }
+    .review-card-message { margin: 12px 0 8px; color: var(--ink); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .review-card-date { color: var(--muted); font-size: 12px; }
+    .review-empty { padding: 20px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+
+    .prescription {
+      margin: 12px 24px 70px;
+      max-width: 1132px;
+      min-height: 230px;
+      margin-inline: auto;
+      border-radius: 20px;
+      background:
+        linear-gradient(90deg, rgba(7,86,56,.96), rgba(7,86,56,.78)),
+        linear-gradient(135deg, #0a7148, #56a777);
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      align-items: center;
+      padding: 38px 48px;
+      overflow: hidden;
+      position: relative;
+    }
+    .prescription h2 { margin: 8px 0 10px; font-size: 34px; }
+    .prescription p { margin: 0 0 22px; opacity: .85; }
+    .outline-btn {
+      display: inline-flex;
+      height: 46px;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 8px;
+      padding: 0 18px;
+      font-weight: 800;
+      background: white;
+      color: var(--green);
+    }
+    .rx-art {
+      width: 245px;
+      height: 170px;
+      justify-self: end;
+      transform: rotate(4deg);
+      border: 7px solid rgba(255,255,255,.92);
+      border-radius: 10px;
+      background: #f7fbf7;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 58px;
+      box-shadow: 0 16px 30px rgba(0,0,0,.14);
+    }
+
+    footer {
+      background: #12372b;
+      color: white;
+      padding: 54px 24px 20px;
+    }
+    .footer-grid {
+      max-width: 1132px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
+      gap: 50px;
+    }
+    footer .brand-name strong { color: white; }
+    footer .brand-name strong em { color: #f3c477; }
+    footer .brand-name span { color: #bfd2c7; }
+    footer p { color: #bcd0c5; line-height: 1.7; }
+    footer h4 { margin: 8px 0 16px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin: 10px 0; color: #bcd0c5; }
+    .contact-hours { display: inline-flex; align-items: center; gap: 8px; }
+    .contact-hours svg { width: 16px; height: 16px; flex: none; }
+    .footer-bottom {
+      max-width: 1132px;
+      margin: 38px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      justify-content: space-between;
+      color: #9fb4a7;
+      font-size: 13px;
+    }
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(37,211,102,.35);
+    }
+    .whatsapp svg { width: 34px; height: 34px; fill: currentColor; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 50;
+      transform: translate(-50%, 120px);
+      background: var(--ink);
+      color: white;
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      transition: .35s;
+      font-weight: 700;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    .primary-btn {
+      border: 0; border-radius: 8px; background: var(--green); color: white;
+      height: 42px; padding: 0 16px; font-weight: 800; cursor: pointer;
+    }
+    .cart-modal {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(15,34,27,.58); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .cart-modal.open { display: flex; }
+    .cart-card { width: min(520px, 100%); max-height: 80vh; overflow-y: auto; }
+    .modal-close {
+      width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%;
+      background: white; color: var(--ink); cursor: pointer; font-size: 18px;
+    }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; }
+    .cart-head h2 { margin: 0; }
+    .cart-items { margin: 18px 0; }
+    .cart-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .cart-row strong { display: block; }
+    .cart-row small { color: var(--muted); }
+    .cart-row button { border: 0; border-radius: 6px; background: #fdebe6; color: #b64b30; cursor: pointer; padding: 7px 9px; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 18px; margin: 16px 0; }
+    .checkout-btn { width: 100%; }
+
+    @media (max-width: 980px) {
+      .nav-inner { position: relative; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 25;
+        padding: 10px 24px 16px;
+        background: white;
+        border-top: 1px solid var(--line);
+        box-shadow: 0 14px 20px rgba(31,72,55,.10);
+      }
+      nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      nav a { padding: 13px 4px; border-bottom: 1px solid #edf2ee; }
+      nav a:last-child { border-bottom: 0; }
+      .menu-btn { display: grid; }
+      .hero-inner { grid-template-columns: 58% 42%; }
+      .hero-visual { transform: scale(.82); transform-origin: center; }
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-layout { grid-template-columns: 1fr; }
+      .trust-strip {
+        height: auto;
+        margin-inline: 24px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trust-item { min-height: 82px; border-bottom: 1px solid var(--line); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(n+3) { border-bottom: 0; }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { justify-content: center; }
+      .topbar-inner a { display: none; }
+      .nav-inner { height: 68px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .brand-name strong { font-size: 17px; }
+      .nav-actions .icon-btn:first-child { display: none; }
+      .hero-inner {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 38px;
+        padding-bottom: 24px;
+        text-align: center;
+      }
+      .eyebrow { justify-content: center; }
+      h1 { margin-inline: auto; font-size: 46px; letter-spacing: -2px; }
+      .hero-copy > p { margin-inline: auto; font-size: 16px; }
+      .search-box { margin: 0 auto; text-align: left; }
+      .hero-copy, .hero-copy > p, .search-box { width: 100%; min-width: 0; }
+      .hero-visual { height: 280px; transform: scale(.72); margin: -12px 0 -28px; }
+      .trust-strip {
+        height: auto;
+        margin: -15px 16px 0;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trust-item { min-height: 82px; border-bottom: 1px solid var(--line); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(n+3) { border-bottom: 0; }
+      section { padding: 48px 16px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-card { min-height: 150px; }
+      .section-head h2 { font-size: 28px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-card { padding: 10px; }
+      .product-image { height: 150px; }
+      .product-card h3 { font-size: 15px; }
+      .review-form { padding: 18px; }
+      .prescription {
+        margin: 12px 16px 48px;
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .prescription h2 { font-size: 28px; }
+      .rx-art { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .prescription { margin-inline: 0; }
+      .cart-modal { padding: 10px; }
+      .cart-card { padding: 20px; max-height: calc(100vh - 32px); overflow-y: auto; }
+      .cart-row { flex-wrap: wrap; }
+      .footer-bottom { overflow-wrap: anywhere; }
+      .whatsapp {
+        right: 16px;
+        bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+      }
+    }
+    @media (max-width: 390px) {
+      .topbar-inner { height: auto; min-height: 34px; padding: 6px 10px; }
+      .topbar-inner span { white-space: nowrap; font-size: 10px; letter-spacing: -.2px; }
+      .nav-inner { height: 64px; padding-inline: 12px; gap: 10px; }
+      .container { padding-inline: 14px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name strong { white-space: nowrap; font-size: 15px; }
+      .brand-name span { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .icon-btn { width: 38px; height: 38px; }
+      .search-box { height: 58px; padding-left: 14px; }
+      .search-box button { padding-inline: 15px; }
+      .trust-item { gap: 7px; }
+      .trust-item strong { font-size: 13px; }
+      .hero-inner { padding-inline: 16px; }
+      h1 { font-size: clamp(36px, 11vw, 40px); }
+      .product-image { height: 132px; }
+      .price strong { font-size: 17px; }
+      .price del { display: block; margin-left: 0; }
+      .product-bottom { gap: 6px; }
+      .add-btn { width: 38px; height: 38px; flex: none; }
+      .section-head { gap: 12px; }
+      .section-head h2 { font-size: 25px; }
+      .view-all { white-space: nowrap; font-size: 13px; }
+      .footer-grid { gap: 22px 14px; }
+      .hero-visual { height: 230px; transform: scale(.62); margin: -10px 0 -25px; }
+      .whatsapp {
+        right: max(12px, env(safe-area-inset-right, 0px));
+        bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+        width: 48px;
+        height: 48px;
+      }
+      .whatsapp svg { width: 28px; height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>● Home Delivery Available &nbsp; | &nbsp; Free Delivery on ₹499+</span>
+      <a href="tel:+919839824050">☎ &nbsp; +91 98398 24050</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/hariom-logo.svg" alt="">
+        <span class="brand-name">
+          <strong>Hariom <em>Pharmacy</em></strong>
+          <span>HEALTH &amp; WELLNESS</span>
+        </span>
+      </a>
+      <nav id="siteNav">
+        <a href="#categories" data-close-menu>Categories</a>
+        <a href="#products" data-close-menu>Products</a>
+        <a href="#reviews" data-close-menu>Reviews</a>
+        <a href="#prescription" data-close-menu>Upload Prescription</a>
+        <a href="#contact" data-close-menu>Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search" data-action="focus-search">⌕</button>
+        <button class="icon-btn" aria-label="Cart" data-action="open-cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="mobileMenuButton" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav" data-action="toggle-menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding:0">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Trusted Pharmacy</div>
+          <h1>Sehat Ki <em>Hifazat</em>, Dil Se.</h1>
+          <p>Genuine medicines aur daily wellness products, ab aapke ghar tak. Tez delivery aur bharosemand guidance ke saath.</p>
+          <form class="search-box" id="medicineSearchForm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="medicine-search" type="search" aria-label="Search products by name or category" placeholder="Search products...">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <div class="medicine-bag"><div class="bag-monogram">HP</div></div>
+          <div class="float-card top"><span>✓</span> 100% Genuine</div>
+          <div class="float-card bottom"><span>⚡</span> Fast Delivery</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-item"><div class="trust-icon">✓</div><div><strong>Genuine Products</strong><small>100% Original</small></div></div>
+      <div class="trust-item"><div class="trust-icon">⚡</div><div><strong>Fast Delivery</strong><small>Same-day available</small></div></div>
+      <div class="trust-item"><div class="trust-icon">₹</div><div><strong>Best Prices</strong><small>Great savings</small></div></div>
+      <div class="trust-item"><div class="trust-icon">☎</div><div><strong>Expert Support</strong><small>We are here to help</small></div></div>
+    </div>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="section-kicker">Shop by category</span><h2>Popular Categories</h2></div>
+          <a class="view-all" href="#products" data-action="show-all-products">View All →</a>
+        </div>
+        <div class="category-grid">
+          <button class="category-card" data-category="Medicines"><span class="category-art">💊</span><span>Medicines</span></button>
+          <button class="category-card" data-category="Personal Care"><span class="category-art">🧴</span><span>Personal Care</span></button>
+          <button class="category-card" data-category="Baby Care"><span class="category-art">🧸</span><span>Baby Care</span></button>
+          <button class="category-card" data-category="Nutrition"><span class="category-art">🥛</span><span>Nutrition</span></button>
+          <button class="category-card" data-category="Wellness"><span class="category-art">🌿</span><span>Wellness</span></button>
+          <button class="category-card" data-category="Health Devices"><span class="category-art">🩺</span><span>Health Devices</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="section-kicker">Daily essentials</span><h2>Our Products</h2></div>
+          <a class="view-all" href="#products" data-action="show-all-products">View All →</a>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="product-empty" id="productEmptyState" role="status" hidden>No products match your search. Try another name or category.</p>
+        <p class="product-order-note">Availability and final prices are confirmed when you order. Prescription medicines are supplied only after a valid prescription is checked by the pharmacy.</p>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Your feedback matters</span>
+            <h2>Customer Reviews</h2>
+            <p class="review-summary" id="reviewSummary">Loading reviews...</p>
+          </div>
+        </div>
+        <div class="review-layout">
+          <form class="review-form" id="reviewForm">
+            <h3>Share your experience</h3>
+            <p class="review-form-note">Your name and review will be public. Please do not include personal or medical details.</p>
+            <label for="reviewName">Your name</label>
+            <input id="reviewName" name="name" type="text" minlength="2" maxlength="50" autocomplete="name" required>
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" name="rating" required>
+              <option value="" selected disabled>Choose a rating</option>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+            <label for="reviewMessage">Your review</label>
+            <textarea id="reviewMessage" name="message" minlength="5" maxlength="500" required></textarea>
+            <button class="primary-btn" type="submit">Submit review</button>
+            <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div class="review-list" id="reviewList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prescription" style="padding:12px 24px 70px">
+      <div class="prescription">
+        <div>
+          <div class="section-kicker" style="color:#d9eddf">Prescription service</div>
+          <h2>Need Medicines? Upload Prescription</h2>
+          <p>Bas prescription share karein — hum aapke liye medicine arrange karenge.</p>
+          <a class="outline-btn" href="https://wa.me/919839824050?text=Namaste%20Hariom%20Pharmacy,%20mujhe%20prescription%20upload%20karni%20hai." target="_blank" rel="noopener noreferrer">Upload on WhatsApp</a>
+        </div>
+        <div class="rx-art">R<span style="font-size:30px">x</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/hariom-logo.svg" alt="">
+          <span class="brand-name"><strong>Hariom <em>Pharmacy</em></strong><span>HEALTH &amp; WELLNESS</span></span>
+        </a>
+        <p>Har din aapki sehat ka khayal — genuine medicines aur trusted care ke saath.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul><li><a href="#categories">Categories</a></li><li><a href="#products">Bestsellers</a></li><li><a href="#prescription">Upload Prescription</a></li></ul></div>
+      <div><h4>Customer Care</h4><ul><li><a href="tel:+919839824050">Call +91 98398 24050</a></li><li><a href="https://wa.me/919839824050?text=Namaste%20Hariom%20Pharmacy" target="_blank" rel="noopener noreferrer">WhatsApp support</a></li><li><a href="#reviews">Customer reviews</a></li></ul></div>
+      <div><h4>Visit Us</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amaniganj%2C%20Ayodhya" target="_blank" rel="noopener noreferrer">Amaniganj, Ayodhya</a></li><li><span class="contact-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M12 7v5l3 2"></path></svg><span>9:00 AM - 11:00 PM</span></span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Hariom Pharmacy. All rights reserved.</span><span>Made with care for your health</span></div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/919839824050?text=Namaste%20Hariom%20Pharmacy" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">Added to cart</div>
+
+  <div class="cart-modal" id="cartModal" aria-hidden="true">
+    <div class="cart-card" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-describedby="cartHelp">
+      <div class="cart-head"><h2 id="cartTitle">Your Cart</h2><button class="modal-close" type="button" data-action="close-cart" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+      <p class="cart-help" id="cartHelp">Free delivery on orders of ₹499 or more. Delivery charges for smaller orders will be confirmed by the pharmacy.</p>
+      <button class="primary-btn checkout-btn" type="button" data-action="place-order">Place Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <script type="module" src="/reviews.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
